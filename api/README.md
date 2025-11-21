@@ -1,70 +1,51 @@
-# Getting Started with Create React App
+# WeatherMapApp
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+WeatherMapApp est une petite application React qui permet de rechercher la météo d'une ville, d'afficher les informations principales et de visualiser la position sur une carte OpenStreetMap (Leaflet).
 
-## Available Scripts
+Principales fonctionnalités
+- Recherche par nom de ville
+- Affichage : nom de la ville, température (°C/°F), description et icône météo
+- Carte interactive centrée sur la ville avec un marqueur (react-leaflet + OpenStreetMap)
+- Recherches récentes (persistées en `localStorage`)
+- Favoris (ajout / suppression, persistés en `localStorage`)
+- Toggle unités °C / °F
+- Bouton de géolocalisation pour obtenir la météo à partir de la position de l'utilisateur
+- Fond d'interface dynamique selon l'état météo (clear, clouds, rain, snow)
 
-In the project directory, you can run:
+Installation et exécution
+1. Installer les dépendances :
 
-### `npm start`
+```bash
+npm install
+```
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+2. Configurer la clé API OpenWeather (obligatoire). Créez un fichier `.env.local` à la racine du projet avec :
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+```
+REACT_APP_OPENWEATHER_KEY=VOTRE_CLE_ICI
+```
 
-### `npm test`
+3. Lancer le serveur de développement :
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```bash
+npm start
+```
 
-### `npm run build`
+L'application sera disponible par défaut sur `http://localhost:3000`.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Build pour production
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```bash
+npm run build
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Notes et dépannage
+- Si l'API renvoie `401 Invalid API key`, vérifiez dans votre tableau de bord OpenWeather que la clé est bien active et correcte.
+- Après modification de `.env.local`, redémarrez le serveur de développement pour que la nouvelle variable d'environnement soit prise en compte.
 
-### `npm run eject`
+Technologies
+- React (Create React App)
+- react-leaflet / Leaflet (OpenStreetMap)
+- OpenWeather API
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Vous voulez que j'ajoute un exemple d'écran ou que je committe ces modifications et pousse vers la branche `main` ?
